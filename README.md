@@ -1,6 +1,8 @@
 # Streaming Funnel Forecasting & Anomaly Detection (Kafka/Spark/Postgres/Grafana)
 
 A local, zero-cloud streaming analytics project: generate clickstream events → aggregate minute-level funnel metrics with Spark Structured Streaming → write to Postgres → run an EWMA-based forecast + anomaly detector → visualize everything in Grafana (including pipeline lag/freshness).
+<img width="1915" height="957" alt="image" src="https://github.com/user-attachments/assets/2f73d6d3-0b7e-4834-b6d2-ff6de722f95a" />
+
 
 ## What this project does
 
