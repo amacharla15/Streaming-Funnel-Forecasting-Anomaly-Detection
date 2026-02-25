@@ -1,0 +1,41 @@
+services:
+  redpanda:
+    image: redpandadata/redpanda:latest
+    command:
+      - redpanda
+      - start
+      - --overprovisioned
+      - --smp
+      - "1"
+      - --memory
+      - "1G"
+      - --reserve-memory
+      - "0M"
+      - --node-id
+      - "0"
+      - --check=false
+      - --rpc-addr=0.0.0.0:33145
+      - --advertise-rpc-addr=redpanda:33145
+      - --kafka-addr=PLAINTEXT://0.0.0.0:9092,OUTSIDE://0.0.0.0:29092
+      - --advertise-kafka-addr=PLAINTEXT://redpanda:9092,OUTSIDE://localhost:29092
+    ports:
+      - "29092:29092"
+      - "9644:9644"
+
+  spark_agg:
+    image: spark:3.5.0-java17-python3
+    environment:
+      - KAFKA_BOOTSTRAP_SERVERS=redpanda:9092
+    volumes:
+      - ./spark:/opt/spark-apps
+      - spark_checkpoints:/opt/spark-checkpoints
+    depends_on:
+      - redpanda
+      - postgres
+    command:
+      - /bin/bash
+      - -lc
+      - mkdir -p /tmp/ivy && /opt/spark/bin/spark-submit --master local[*] --conf spark.jars.ivy=/tmp/ivy --packages org.apache.spark:spark-sql-kafka-0-10_2.12:3.5.0,org.postgresql:postgresql:42.7.3 /opt/spark-apps/stream_agg.py
+
+volumes:
+  spark_checkpoints:

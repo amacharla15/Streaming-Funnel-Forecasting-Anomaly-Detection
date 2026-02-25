@@ -1,0 +1,12 @@
+services:
+  ml_forecast:
+    build:
+      context: ./ml
+    environment:
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: funnel
+      PGUSER: funnel
+      PGPASSWORD: funnel
+    depends_on:
+      - postgres
