@@ -1,0 +1,33 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Logs / temp
+*.log
+tmp/
+*.tmp
+.env
+.env.*
+
+# Spark checkpoints (rebuildable + huge)
+**/spark-checkpoints/
+**/checkpoints/
+
+# Local DB / Grafana persistent volumes (DO NOT COMMIT)
+**/pgdata/
+**/postgres-data/
+**/grafana_data/
+**/*.sqlite
+**/*.db
+
+# Docker overrides
+docker-compose.override.yml
